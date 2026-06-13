@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa | Complexo Eólico Campo Largo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 10px 0;
+      font-size: 1.4rem;
+    }
+
+    .mapa-container {
+      flex: 1;
+      width: 100%;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .acoes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 12px;
+    }
+
+    .botao {
+      padding: 12px 28px;
+      background-color: #333;
+      color: #fff;
+      border-radius: 22px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Complexo Eólico Campo Largo – ENGIE</h1>
+
+  <!-- ✅ GOOGLE MAPS (EMBUTIDO – FUNCIONA) -->
+  <div class="mapa-container">
+    <iframe 
+      src="https://www.google.com/maps?q=-10.64253488,-41.58185814&z=11&output=embed"
+      loading="lazy">
+    </iframe>
+  </div>
+
+  <!-- ✅ AÇÕES -->
+  <div class="acoes">
+    <!-- Google Earth com SEU URL -->
+    <a class="botao" 
+       href="https://earth.google.com/web/@-10.64253488,-41.58185814,965.52079731a,46986.85468274d,30.00026402y,0h,0t,0r/data=CgRCAggBMikKJwolCiExZExHTzZVUFJ2UTdiT3BLV2RaaEFFal8zLXNqTWJNREsgAToDCgEwQgIIAEoICPae874FEAE"
+       target="_blank">
+       Ver em 3D (Google Earth)
+    </a>
+
+    <a class="botao" href="menu.html">
+      ⬅ Voltar ao Menu
+    </a>
+  </div>
+
+</body>
+</html>

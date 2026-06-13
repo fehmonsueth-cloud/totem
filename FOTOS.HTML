@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeria de Fotos</title>
+
+<style>
+body {
+  font-family: Arial;
+  background-image: url("FOTOS/myriams-fotos-sunset-1733741.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ESCURECER FUNDO */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: -1;
+}
+
+.titulo {
+  text-align: center;
+  color: white;
+}
+
+/* BOTÃO VOLTAR */
+.voltar {
+  display: block;
+  margin: 15px auto;
+  width: 220px;
+  text-align: center;
+  padding: 10px;
+  background: #007BFF;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* GALERIA */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.galleryItem img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.galleryItem {
+  text-align: center;
+  color: white;
+}
+
+/* LIGHTBOX */
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  background: rgba(0,0,0,0.95);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.lightbox img {
+  max-width: 98vw;
+  max-height: 85vh;
+}
+
+.legenda {
+  color: white;
+  margin-top: 8px;
+}
+
+/* FECHAR */
+.fechar {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+/* SETAS */
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 50px;
+  color: white;
+  cursor: pointer;
+}
+
+.esquerda { left: 20px; }
+.direita { right: 20px; }
+
+</style>
+</head>
+
+<body>
+
+<h1 class="titulo">Galeria de Fotos</h1>
+
+<a href="menu.html" class="voltar">⬅ Voltar ao Menu</a>
+
+<div class="gallery">
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Caracara plancus - Carcará.JPG" onclick="abrir(this)">
+    <figcaption>Caracara plancus — Carcará</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/corrupião - Icterus jamacaii 2.JPG" onclick="abrir(this)">
+    <figcaption>Icterus jamacaii — Corrupião</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Glaucidium brasilianum - Caburé.JPG" onclick="abrir(this)">
+    <figcaption>Glaucidium brasilianum — Caburé</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Subulo gouazoubira - Veado-caatingueiro.JPG" onclick="abrir(this)">
+    <figcaption>Subulo gouazoubira — Veado-caatingueiro</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Tamandua tetradactyla - Tamanduá mirim.JPG" onclick="abrir(this)">
+    <figcaption>Tamandua tetradactyla — Tamanduá-mirim</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Tolypeutes_tricinctus - tatu-bola.JPG" onclick="abrir(this)">
+    <figcaption>Tolypeutes tricinctus — Tatu-bola</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Conepatus_semistriatus - jaritataca.JPG" onclick="abrir(this)">
+    <figcaption>Conepatus semistriatus — Jaritataca</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Spilotes pullatus — Caninana.jpg" onclick="abrir(this)">
+    <figcaption>Spilotes pullatus — Caninana</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Iguana%20iguana.JPG" onclick="abrir(this)">
+    <figcaption>Iguana iguana - Iguana</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/DSCN6290.JPG" onclick="abrir(this)">
+    <figcaption>Handroanthus sp — Ipezinho-rosa</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Anadenanthera colubrina — Angico-vermelho.jpg" onclick="abrir(this)">
+    <figcaption>Anadenanthera colubrina — Angico-vermelho</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/DSCN6326.JPG" onclick="abrir(this)">
+    <figcaption>Bowdichia virgilioides — Sucupira-preta</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/DSCN6345.JPG" onclick="abrir(this)">
+    <figcaption>Opuntia cochenillifera — Palma-forrageira</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Grafismo abstrato - Representação geométrica - Grota do Rodoleiro IV.JPG" onclick="abrir(this)">
+    <figcaption>Grafismo abstrato - Representação geométrica - Grota do Rodoleiro IV</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Grafismo%20abstrato%20-%20Morfologia%20Circular%20-%20Grota%20do%20Rodoleiro%20II.JPG" onclick="abrir(this)">
+    <figcaption>Grafismo abstrato - Morfologia Circular - Grota do Rodoleiro II</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/grafismo reconhecível (representação antropomorfa) - Grota do Rodoleiro II.JPG" onclick="abrir(this)">
+    <figcaption>Grafismo reconhecível (representação antropomorfa) - Grota do Rodoleiro II</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/Grafismos reconhecíveis - Mão em positivo - Grota do Rodoleiro II.JPG" onclick="abrir(this)">
+    <figcaption>Grafismos reconhecíveis - Mão em positivo - Grota do Rodoleiro II</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/36876-Campo-Largo_III_b.jpg" onclick="abrir(this)">
+    <figcaption>Complexo Eólico Campo Largo</figcaption>
+  </figure>
+
+  <figure class="galleryItem">
+    <img src="FOTOS/campo-largo-1290x726.jpg" onclick="abrir(this)">
+    <figcaption>Complexo Eólico Umburanas</figcaption>
+  </figure>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="fechar()">
+
+  <span class="fechar" onclick="fechar(); event.stopPropagation();">&times;</span>
+
+  <span class="seta esquerda" onclick="anterior(); event.stopPropagation();">&#10094;</span>
+  <span class="seta direita" onclick="proxima(); event.stopPropagation();">&#10095;</span>
+
+  <img id="imgGrande" onclick="event.stopPropagation()">
+  <p id="legenda" class="legenda"></p>
+
+</div>
+
+<script>
+let imagens = document.querySelectorAll(".gallery img");
+let indiceAtual = 0;
+
+function abrir(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  imagens = document.querySelectorAll(".gallery img");
+  indiceAtual = Array.from(imagens).indexOf(img);
+  atualizarImagem();
+}
+
+function atualizarImagem() {
+  let img = imagens[indiceAtual];
+  document.getElementById("imgGrande").src = img.src;
+  let nome = img.parentElement.querySelector("figcaption").innerText;
+  document.getElementById("legenda").innerText = nome;
+}
+
+function proxima() {
+  indiceAtual = (indiceAtual + 1) % imagens.length;
+  atualizarImagem();
+}
+
+function anterior() {
+  indiceAtual = (indiceAtual - 1 + imagens.length) % imagens.length;
+  atualizarImagem();
+}
+
+function fechar() {
+  document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>

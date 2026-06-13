@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu | Casa Conexão</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background-image: url("FOTOS/fundo.gif");
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    .menu-container {
+      text-align: center;
+      width: 100%;
+      max-width: 600px;
+      padding: 30px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .menu a {
+      display: block;
+      padding: 18px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: #1e1e2f;
+      background-color: #ffffff;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .menu a:hover {
+      background-color: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    .btn-voltar {
+      display: inline-block;
+      padding: 12px 30px;
+      font-size: 1rem;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-voltar:hover {
+      background-color: #ffffff;
+      color: #1e1e2f;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="menu-container">
+    <h1>Menu Principal</h1>
+
+    <div class="menu">
+      <a href="FOTOS.HTML">📸 Fotos</a>
+      <a href="MAPA.HTML">🗺️ Mapa</a>
+      <a href="MENUJOGO.HTML">🎮 Jogo</a>
+    </div>
+
+    <!-- Botão voltar -->
+    <a href="FOTOS/INDEX.HTML" class="btn-voltar">⬅ Voltar para a tela inicial</a>
+  </div>
+
+  <script>
+    // ===== TEMPO DE INATIVIDADE =====
+    let tempoInatividade;
+    const TEMPO_MAX = 30000; // 30 segundos
+
+    function resetarTempo() {
+      clearTimeout(tempoInatividade);
+      tempoInatividade = setTimeout(() => {
+        window.location.href = "FOTOS/INDEX.HTML";
+      }, TEMPO_MAX);
+    }
+
+    // Eventos que contam como interação
+    ['click', 'touchstart', 'mousemove', 'keydown'].forEach(evento => {
+      document.addEventListener(evento, resetarTempo);
+    });
+
+    // Inicia contagem
+    resetarTempo();
+  </script>
+
+</body>
+</html>

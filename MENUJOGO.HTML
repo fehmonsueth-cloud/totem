@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Menu Principal</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+
+  /* IMAGEM DE FUNDO */
+  background: url("FOTOS/uploads/desenvolvimento-sustentavel.jpg") no-repeat center center/cover;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* CONTAINER */
+.menu-container {
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 50px;
+  margin-bottom: 40px;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* BOTÕES */
+.menu a {
+  text-decoration: none;
+  background: #ffffff;
+  color: #2ecc71;
+  padding: 25px 40px;
+  border-radius: 25px;
+  font-size: 26px;
+  font-weight: bold;
+  width: 220px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  transform: scale(1.1);
+  background: #f1f1f1;
+}
+
+/* BOTÃO VOLTAR */
+.btn-voltar {
+  text-decoration: none;
+  background: #ffffff;
+  color: #e74c3c;
+  padding: 15px 30px;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn-voltar:hover {
+  background: #f1f1f1;
+  transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="menu-container">
+  <h1>JOGOS</h1>
+
+  <div class="menu">
+    <a href="JOGOS.HTML">QUIZ AMBIENTAL</a>
+    <a href="JOGO2.html">COLETA SUSTENTÁVEL</a>
+  </div>
+
+  <!-- Botão voltar -->
+  <a href="MENU.HTML" class="btn-voltar">⬅ Voltar para a tela inicial</a>
+
+</div>
+
+</body>
+</html>
