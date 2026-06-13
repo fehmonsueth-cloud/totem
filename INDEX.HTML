@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Casa Conexão</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+
+      /* IMAGEM DE FUNDO */
+      background-image: url("campo-largo-1290x726.jpg");
+      background-size: cover;           /* Cobre a tela inteira */
+      background-position: center;      /* Centraliza a imagem */
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    /* Camada escura para melhorar leitura do texto */
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.55);
+      padding: 50px;
+      border-radius: 15px;
+      max-width: 600px;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+
+    .btn-menu {
+      display: inline-block;
+      padding: 15px 35px;
+      font-size: 1rem;
+      background-color: #ffffff;
+      color: #000000;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: transform 0.2s;
+    }
+
+    .btn-menu:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay">
+    <h1>Sejam bem-vindos<br>à Casa Conexão</h1>
+    <p>Toque na tela para explorar o conteúdo</p>
+
+    <a class="btn-menu" href="../menu.html">
+      Toque para seguir para o menu
+    </a>
+  </div>
+
+</body>
+</html>
